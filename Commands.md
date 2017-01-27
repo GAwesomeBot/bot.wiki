@@ -466,6 +466,7 @@ The [poll PM command](#pm-poll) users to PM the bot to create live, in-chat poll
 ### prefix
 
 **Usage:** `prefix [<new command prefix>]`
+
 GAwesomeBot's default command prefix is set to `@mention`, so to use a command (e.g. ping) we would mention GAwesomeBot followed by the command (e.g. `@GAwesomeBot ping`). By changing the prefix to `&`, for example, we would then be able to type the message `&ping` to trigger the same command.  The command prefix may be changed from within the admin console under *Commands* -> *Command Options*.
 
 ![prefix](https://s28.postimg.org/w59hjt7b1/prefix.png)
