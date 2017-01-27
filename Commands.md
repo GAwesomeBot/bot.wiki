@@ -94,7 +94,7 @@ Each of the following are available for use in a public chat. Tag the bot and us
 |[warn](#warn)|Add a modlog entry (if enabled)|
 |[weather](#weather)|Gets the current weather and forecast for the given location from MSN Weather|
 |[wiki](#wiki)|Shows the first three paragraphs of the Wikipedia article matching the given search query|
-|[wolfram](#wolfram)|Displays an entire WolframAlpha knowledge page about a given topic or person|
+|[wolfram](#wolfram)|Displays an entire Wolfram|Alpha knowledge page about a given topic or person|
 |[xkcd](#xkcd)|Fetches today’s XKCD comic or by ID|
 |[year](#year)|Displays the exact amount of time until next year!|
 |[youtube](#youtube)|Gets a YouTube link with the given query, including channels, videos, and playlists|
