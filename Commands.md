@@ -132,7 +132,7 @@ Allows users to message bot admins. The bot will PM all bot admins with the mess
 **Usage:** `anime <search query> [<limit>]`
 
 ~~This command allows you to quickly look up information on a certain anime from [Hummingbird](https://hummingbird.me/).~~
-Not currently working, as the Hummingbird API has been closed.
+Not currently working (see [here](https://github.com/GilbertGobbels/GAwesomeBot/issues/20)), as the Hummingbird API has been closed.
 
 ### appstore and linkme
 
