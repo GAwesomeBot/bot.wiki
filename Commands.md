@@ -595,7 +595,7 @@ Inspired by the tag command in the 42 bot, this command provides access to a dat
 
 **Usage:** `time <location> or <user>`
 
-Members of the Discord community are located all around the world, in different timezones. Use this command to check the time in a certain city or country. If you don't provide a location, the command will default to the location saved in your [profile](#pm-profile); if you haven't set a location the bot will prompt you to do so. You may also check the time in another user's location, if they have set a location in their profile, by running `time @username`.
+Members of the Discord community are located all around the world, in different timezones. Use this command to check the time in a certain city or country. If you don't provide a location, the command will default to the location saved in your [profile](#pmprofile); if you haven't set a location the bot will prompt you to do so. You may also check the time in another user's location, if they have set a location in their profile, by running `time @username`.
 
 ### translate
 
@@ -737,7 +737,7 @@ Once the poll has been started, users may vote in the channel in which it was cr
 
 **Tip**: instead of having to type the name of a server for `<server name`, you can use the [servernick(#servernick) command to set up an alias for a server. e.g. instead of having to type `poll /r/Watch_Dogs|#main-chat`, you could use `poll wd|#main-chat` ('wd' being an alias for a server called '/r/Watch_Dogs').
 
-### [](#pm)profile
+### profile
 
 **Usage:** `profile ["setup" or <field>][|"." or <value>]`
 
