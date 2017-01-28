@@ -306,7 +306,7 @@ Fetches a GIF from Giphy with the given tags. There isn’t anything else to it;
 
 **Usage:** `giveaway`
 
-Enter an existing [giveaway](#pm-giveaway) that is running in a channel.
+Enter an existing [giveaway](#giveaway-pm) that is running in a channel.
 
 ### google
 
@@ -461,7 +461,7 @@ Searches Pokemon species database and returns key information on the species.
 
 **Usage:** `poll [<no. of option>]`
 
-The [poll PM command](#pmpoll) is used to create live, in-chat polls. This public poll command (used in channel) allows users to vote in an existing poll (`poll <no. of option>`), or to run simply `poll` to see the status of any ongoing poll in the channel.
+The [poll PM command](#poll-pm) is used to create live, in-chat polls. This public poll command (used in channel) allows users to vote in an existing poll (`poll <no. of option>`), or to run simply `poll` to see the status of any ongoing poll in the channel.
 
 ### prefix
 
@@ -595,7 +595,7 @@ Inspired by the tag command in the 42 bot, this command provides access to a dat
 
 **Usage:** `time <location> or <user>`
 
-Members of the Discord community are located all around the world, in different timezones. Use this command to check the time in a certain city or country. If you don't provide a location, the command will default to the location saved in your [profile](#pmprofile); if you haven't set a location the bot will prompt you to do so. You may also check the time in another user's location, if they have set a location in their profile, by running `time @username`.
+Members of the Discord community are located all around the world, in different timezones. Use this command to check the time in a certain city or country. If you don't provide a location, the command will default to the location saved in your [profile](#profile-pm); if you haven't set a location the bot will prompt you to do so. You may also check the time in another user's location, if they have set a location in their profile, by running `time @username`.
 
 ### translate
 
@@ -647,7 +647,7 @@ Tip: strikes can be removed from within the admin console under *Management* -> 
 
 **Usage:** `weather <location> [<unit>]`
 
-Use this command to check the current weather in a certain city or country, together with a forecast for tomorrow. If you don't provide a location, the command will default to the location saved in your [profile](#pm-profile); if you haven't set a location the bot will prompt you to do so. The `unit` defaults to celsius (C), but F may be specified for results in fahrenheit.
+Use this command to check the current weather in a certain city or country, together with a forecast for tomorrow. If you don't provide a location, the command will default to the location saved in your [profile](#profile-pm); if you haven't set a location the bot will prompt you to do so. The `unit` defaults to celsius (C), but F may be specified for results in fahrenheit.
 
 ### wiki
 
@@ -699,19 +699,19 @@ The following commands work via PMing the bot on Discord. Tagging the bot is not
 
 |Command|Description|
 |--- |--- |
-|[afk](#pmafk)|Sets a global AFK message to be shown when you are tagged|
+|[afk](#afk-pm)|Sets a global AFK message to be shown when you are tagged|
 |[config](#config)|Provides a link to the online settings page for a server or the bot in general|
-|[giveaway](#pmgiveaway)|Starts a giveaway to give something away in a channel|
-|[help](#pmhelp)|Displays a list of available PM commands|
+|[giveaway](#giveaway-pm)|Starts a giveaway to give something away in a channel|
+|[help](#help-pm)|Displays a list of available PM commands|
 |[join](#join)|Provides a Discord link for a user to join the bot to their server|
-|[poll](#pmpoll)|Starts a new poll in the main chat|
-|[profile](#pmprofile)|Adds a value in your user profile|
+|[poll](#poll-pm)|Starts a new poll in the main chat|
+|[profile](#profile-pm)|Adds a value in your user profile|
 |[reload](#reload)|Allows a bot maintainer to reload a command from file (after modification)|
-|[remindme](#pmremindme)|Set a reminder for yourself in a given number of days, hours, minutes, or seconds|
-|[say](#pmsay)|Says something in the main chat|
+|[remindme](#remindme-pm)|Set a reminder for yourself in a given number of days, hours, minutes, or seconds|
+|[say](#say-pm)|Says something in the main chat|
 |[servernick](#servernick)|Set an alias in your profile for a particular server|
 
-### [](#pm)afk
+### afk (PM)
 
 **Usage:** `afk <message>`
 
@@ -725,7 +725,7 @@ Tip: this is the same as the public `afk` command, except that it is global and 
 
 This is a legacy command, that gives you a link to the admin/maintainer console. This command is no longer needed, as logins to the bot's web console are handled directly in the browser, using your Discord account to authorize access.
 
-### [](#pm)poll
+### poll (PM)
 
 **Usage:** `poll <server name>|#<channel name>`
 
@@ -749,13 +749,13 @@ The profile PM command is how you add information to your [user profile](#profil
 
 This command is for bot maintainers only. Allows a bot maintainer to reload a particular command from file. This could be useful if a command's source code has been updated but the maintainer does not wish to restart the bot.
 
-### [](#pm)remindme
+### remindme (PM)
 
 **Usage:** `remindme <time from now>|<reminder>` or `remindme to <reminder> in <time from now>`
 
 This command is the same as the [public remindme command](#remindme) but is global, and works via PM rather than in a channel.
 
-### [](#pm)say
+### say (PM)
 
 **Usage:** `say <server name>|#<channel name>`
 
