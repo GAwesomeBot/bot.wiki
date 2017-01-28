@@ -725,6 +725,12 @@ Tip: this is the same as the public `afk` command, except that it is global and 
 
 This is a legacy command, that gives you a link to the admin/maintainer console. This command is no longer needed, as logins to the bot's web console are handled directly in the browser, using your Discord account to authorize access.
 
+### giveaway (PM)
+
+**Usage:** `giveaway [<server name>]|#<channel>`
+
+This command allows you to give something away in a channel. Simply PM the bot to start a giveaway, and you will be asked to provide secret information (such as a game key), a title for the giveaway, and to specify the amount of time it should last (in milliseconds; 1 hour = `3600000`). The giveaway will be announced in the channel and users may then enter using the [public giveaway command](#giveaway). Once the giveaway ends (when the time expires, or if you manually end it by PMing the bot the same command and responding `y`) the bot will select a random user from the entrants and PM them the secret information you provided earlier.
+
 ### poll (PM)
 
 **Usage:** `poll <server name>|#<channel name>`
