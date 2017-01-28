@@ -461,7 +461,7 @@ Searches Pokemon species database and returns key information on the species.
 
 **Usage:** `poll [<no. of option>]`
 
-The [poll PM command](#pmpoll) users to PM the bot to create live, in-chat polls. The public poll command (used in channel) allows users to vote in an existing poll (`poll <no. of option>`), or to run simply `poll` to see the status of any ongoing poll in the channel.
+The [poll PM command](#pmpoll) is used to create live, in-chat polls. This public poll command (used in channel) allows users to vote in an existing poll (`poll <no. of option>`), or to run simply `poll` to see the status of any ongoing poll in the channel.
 
 ### prefix
 
