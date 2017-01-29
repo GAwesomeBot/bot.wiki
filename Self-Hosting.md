@@ -1,6 +1,7 @@
 Welcome to the sort-of-official AwesomeBot Community self-hosting guide™!
-If you're just here for the bot, and don't really like all the tech talk, just hit login at the top of this page to invite this awesome instance of AwesomeBot V4.
-For all the people that *are* interested in setting up AwesomeBot, and don't mind getting their hands dirty in CLI's, environments, configuration, non-SQL Databases and a buttload of exceptions; come along! If you did not understand any of what I just said, I recommend you reconsider line 2 of this article.
+If you're just here for the bot, and don't really like all the tech talk, just visit the [official GAwesomeBot](https://bot.gilbertgobbels.xyz:8008/) page and click 'Add' to invite an awesome instance of AwesomeBot V4.
+
+For all the people who *are* interested in setting up AwesomeBot, and don't mind getting their hands dirty in CLI's, environments, configuration, non-SQL Databases and a buttload of exceptions; come along! If you did not understand any of what I just said, I recommend you reconsider line 2 of this article.
 **But seriously. It is important that you question yourself in terms of experience with hosting node.js applications that rely on more than just a "node bot.js". If you don't understand anything happening in this guide, it is most likely your fault rather than ours. Drop a message in the #self-hosting discord channel, but don't always expect to be helped.**
 Right, let's get started;
 ## Requirements
