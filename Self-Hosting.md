@@ -17,6 +17,7 @@ Then fill out the App name and description fields and upload a nice looking bot 
 After that, click on "Add Redirect" underneath "Redirect URI(s)" and enter "http://YOURDOMAIN.ORIP:PORT/login/callback". Example: "http://example.com:8080/login/callback" or "http://0.0.0.0:8008/login/callback". Then click Create App.
 After the application has been created, click "Create a Bot User". Then take note of your Client ID, Client Secret, and bot Token.
 
+NB: If you plan to run your bot with SSL (see below), don't forget to add an additional redirect URL: "http**s**://YOURDOMAIN.ORIP:PORT/login/callback" (you can add more than one). 
 
 ## Downloading & Configuring AB
 First, create a folder in which you want to host AB, go into that dir, and run
