@@ -18,7 +18,7 @@ Then fill out the App name and description fields and upload a nice looking bot 
 After that, click on "Add Redirect" underneath "Redirect URI(s)" and enter "http://YOURDOMAIN.ORIP:PORT/login/callback". Example: "http://example.com:8080/login/callback" or "http://0.0.0.0:8008/login/callback". Then click Create App.
 After the application has been created, click "Create a Bot User". Then take note of your Client ID, Client Secret, and bot Token.
 
-NB: If you plan to run your bot with SSL (see below), don't forget to add an additional redirect URL: "http**s**://YOURDOMAIN.ORIP:PORT/login/callback" (you can add more than one). 
+NB: If you plan to run your bot with SSL (see below), don't forget to add an additional redirect URL: "http**s**://YOURDOMAIN.ORIP:HTTPSPORT/login/callback" (you can add more than one). 
 
 ## Downloading & Configuring AB
 First, create a folder in which you want to host AB, go into that dir, and run
@@ -30,7 +30,7 @@ NB: If you wish to download only a specific branch, such as the GAB development 
 Open Configuration/config.json and fill in the following values as shown:
 * platform: Leave as "discord"
 * shard\_count: The amount of shards the bot should be using when connecting to discord. I'd say around 4 is fine but it heavily depends on the amount of servers your bot is supposed to join.
-* hosting\_url: The URL your web interface will be accessible from. This value is automatically used when GAwesomeBot needs to lead users to the web interface and in internal links on the web interface. So make sure you double-check you can just copy-paste the value into your browser without problems!
+* hosting\_url: The URL your web interface will be accessible from. This value is automatically used when GAwesomeBot needs to lead users to the web interface and in internal links on the web interface. So make sure you double-check you can just copy-paste the value into your browser without problems! Don't forget the trailing slash (i.e. "http://YOURDOMAIN.ORIP:PORT**/**" instead of `http://YOURDOMAIN.ORIP:PORT`).
 * http\_port: The port your web interface should be listening on for http connections. If you use cloudflare to proxy your domain (which you should) you must choose a port that Cloudflare can access. 8080 will work, but if that's already in use please see [this article](https://support.cloudflare.com/hc/en-us/articles/200169156-Which-ports-will-CloudFlare-work-with-) which lists all ports that will work with cloudflare. Remember that any ports underneath 1024 require the use of [authbind](https://en.wikipedia.org/wiki/Authbind) or sudo. **development branch only, on master branch named server_port**
 * https\_port: The port your web interface should be listening on for https connections. Requires cert and privKey values to be filled in to work. **development branch only**
 * cert: The file path to your domain's **full cert chain**. If you don't have one, leave it empty (You won't be able to use https). **development branch only**
