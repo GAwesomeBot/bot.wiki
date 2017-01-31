@@ -9,7 +9,7 @@ Right, let's get started;
 * Acceptance of the fact that we are not always able to help you in the discord server. Ask questions? Go ahead. Ping specific people/roles multiple times? Go to mee6 pls
 * A VPS if you want your bot to be online 24/7 and accessible for the public. You *can* use a local machine for hosting, but you would need to forward ports to allow others to connect to your bot's web interface, and keep the machine on all night if you want the bot to be online 24/7.
 * If you don't want to share your IP address, you will need a domain (preferably proxied by a service like [Cloudflare](https://www.cloudflare.com)).
-* A setup instance of node.js v6.2.2
+* A setup instance of node.js v6 or newer.
 
 ## Setting up a discord bot
 First of all, we need to setup a discord application and tie a bot account to that application.
