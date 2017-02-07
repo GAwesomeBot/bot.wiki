@@ -228,7 +228,7 @@ You can also use standard currency codes, with data provided by [Open Exchange R
 
 **Usage:** `cool <cooldown length>|<cooldown duration>` or `cool .` to end cooldown
 
-Sets a cooldown for users running bot commands in the channel. Time is in milliseconds (i.e. 60000 = 1 minute).
+Sets a cooldown for users running bot commands in the channel. Time can be specified in milliseconds (i.e. 60000 = 1 minute), or in normal language (e.g. `1 minute`).
 
 ### count
 
@@ -240,7 +240,7 @@ Keeps a count of various things across a server. To create a count use `count <n
 
 **Usage:** `[<event>][|<time from now>]`
 
-Starts a timer for a particular event in a channel. Time can be specified in milliseconds (i.e. 60000 = 1 minute), or in normal language (e.g. `countdown Turn off the oven|35 minutes`); Use without any parameters to display any unexpired countdowns running in the channel.
+Starts a timer for a particular event in a channel. Time can be specified in milliseconds (i.e. 60000 = 1 minute), or in normal language (e.g. `countdown Turn off the oven|35 minutes`). Use without any parameters to display any unexpired countdowns running in the channel.
 
 ### ddg
 
@@ -485,7 +485,7 @@ This is the all-in-one command to view information about users. If no parameters
 
 **Usage:** `quiet ["all" or <time>]`
 
-This command allows bot admins to turn the bot off the in the current channel, or all channels with the `all` option. Alternatively, use a number of milliseconds (1 minute = 60000) as the parameter to turn the bot off for that amount of time. You can turn the bot back on at any time with the `start` or `start all` commands.
+This command allows bot admins to turn the bot off the in the current channel, or all channels with the `all` option. Alternatively, specify a period of time (either milliseconds [1 minute = 60000] or normal language) as the parameter to turn the bot off for that amount of time. You can turn the bot back on at any time with the `start` or `start all` commands.
 
 ### ranks
 
@@ -731,7 +731,7 @@ This is a legacy command, that gives you a link to the admin/maintainer console.
 
 **Usage:** `giveaway [<server name>]|#<channel>`
 
-This command allows you to give something away in a channel. Simply PM the bot to start a giveaway, and you will be asked to provide secret information (such as a game key), a title for the giveaway, and to specify the amount of time it should last (in milliseconds; 1 hour = `3600000`). The giveaway will be announced in the channel and users may then enter using the [public giveaway command](#giveaway). Once the giveaway ends (when the time expires, or if you manually end it by PMing the bot the same command and responding `y`) the bot will select a random user from the entrants and PM them the secret information you provided earlier.
+This command allows you to give something away in a channel. Simply PM the bot to start a giveaway, and you will be asked to provide secret information (such as a game key), a title for the giveaway, and to specify the amount of time it should last (in milliseconds [1 hour = `3600000`]). The giveaway will be announced in the channel and users may then enter using the [public giveaway command](#giveaway). Once the giveaway ends (when the time expires, or if you manually end it by PMing the bot the same command and responding `y`) the bot will select a random user from the entrants and PM them the secret information you provided earlier.
 
 ### poll (PM)
 
