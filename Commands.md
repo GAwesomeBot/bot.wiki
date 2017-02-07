@@ -236,7 +236,7 @@ Sets a cooldown for users running bot commands in the channel. Time is in millis
 
 Keeps a count of various things across a server. To create a count use `count <name>`. GAwesomeBot will respond `I can't find a count called <name>. Would you like to create it?` Reply with `Y`. For existing items use `count <name>|+1` or `-1` to increase their count. The value of an existing count can then be viewed using `count <name>`. Run `count <name>|.` to remove a count.
 
-### ~~countdown~~
+### countdown
 
 **Usage:** `[<event>][|<time from now>]`
 
