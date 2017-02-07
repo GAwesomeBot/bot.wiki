@@ -69,7 +69,9 @@ Close and save auth.json. If you don't want to use a certain feature (such as wo
 Finally, if there is no `Extensions` directory in your GAwesomeBot directory, please create one (there is no need to put any files in there, but the empty directory must **exist** otherwise extensions will not save).
 
 ## Setting up MongoDB
-MongoDB is a non-SQL database that GAB uses to store all its server- and userdata in. Because installing it is different on most OS's, it's best if you follow [their offical guide](https://docs.mongodb.com/manual/administration/install-community/) on installing the community-edition. If you've changed the port in config.db\_url you need to set mongodb to whatever port you've set GAB to connect to. If you haven't touched anything, it's all fine.
+MongoDB is a non-SQL database that GAB uses to store all its server- and userdata in. Because installing it is different on most OS's, it's best if you follow [their offical guide](https://docs.mongodb.com/manual/administration/install-community/) on installing the community-edition.
+**Make sure you install the latest MongoDB version that's available on their website!**
+If you've changed the port in config.db\_url you need to set mongodb to whatever port you've set GAB to connect to. If you haven't touched anything, it's all fine.
 
 ## Installing packages & Running GAB
 We're almost there! Now you just need to open a console/terminal, enter the GAB root dir, and run `npm install`. Once that's finished run GAB with `node bot.js`. Boom! You're done. However, there are a few more tips and tricks with hosting GAB that I feel the need to mention;
