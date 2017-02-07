@@ -238,7 +238,9 @@ Keeps a count of various things across a server. To create a count use `count <n
 
 ### ~~countdown~~
 
-Returns *something went wrong*.
+**Usage:** `[<event>][|<time from now>]`
+
+Starts a timer for a particular event in a channel. Time can be specified in milliseconds (i.e. 60000 = 1 minute), or in normal language (e.g. `countdown Turn off the oven|35 minutes`); Use without any parameters to display any unexpired countdowns running in the channel.
 
 ### ddg
 
