@@ -743,7 +743,7 @@ If you are the poll creator, you can end the poll by PMing the bot `poll <server
 
 Once the poll has been started, users may vote in the channel in which it was created using the [poll](#poll) command, _or_ discreetly via PM (by PMing the bot `poll <server name>|#<channel name>`; if a user is not the poll author, this will prompt them to vote in the poll).
 
-**Tip**: instead of having to type the name of a server for `<server name`, you can use the [servernick(#servernick) command to set up an alias for a server. e.g. instead of having to type `poll /r/Watch_Dogs|#main-chat`, you could use `poll wd|#main-chat` ('wd' being an alias for a server called '/r/Watch_Dogs').
+**Tip**: instead of having to type the name of a server for `<server name`, you can use the [servernick](#servernick) command to set up an alias for a server. e.g. instead of having to type `poll /r/Watch_Dogs|#main-chat`, you could use `poll wd|#main-chat` ('wd' being an alias for a server called '/r/Watch_Dogs').
 
 ### profile (PM)
 
