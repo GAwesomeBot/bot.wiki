@@ -218,7 +218,7 @@ Extensions have about 10 seconds to run and are responsible for sending messages
 * **id**: Discord ID of the role.
 * **mention**: string to mention the role in the format of `<@&ID>`.
 * **position**: number indicating the position of the role on the list.
-* **_hoist_**: whether users with this role are hoisted in the user list or not (boolean);
+* **hoist**: whether users with this role are hoisted in the user list or not (boolean);
 * **color**: hex color of the role, in base 10.
 * **createdAt**: timestamp of role creation.
 * **managed**: whether a guild integration manages this role or not (boolean).
