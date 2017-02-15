@@ -229,7 +229,7 @@ Extensions have about 10 seconds to run and are responsible for sending messages
   * **deny**: the denied permissions number
   * **json**: a JSON representation of the [permissions number](https://discordapp.com/developers/docs/topics/permissions)
   * **_has_**: function that takes a _permission_ and returns true or false if the role has that permission.
-* _**edit**_: function that modifies the role and takes _options_ as defined [here](https://abal.moe/Eris/docs/Role#function-edit).
+* _**edit**_: function that modifies the role and takes _options_ as defined [here](https://abal.moe/Eris/docs/Role#function-edit). See an [example](#example-roleedit) below.
 * **_editPosition_**: function that edits the role's position (see `position` above).  Takes a _position number_. Role position numbers are highest on top and lowest at the bottom.
 * _**delete**_: function that deletes the role and disassociates all members.
 
@@ -624,3 +624,14 @@ Fortunately, we can get a [member](#member)'s user object with `member.user`. So
 ```javascript
 message.mentions[0].user.createMessage("Hello there!");
 ```
+
+### Example: _role.edit_
+
+```javascript
+if(message.roleMentions !== undefined && message.roleMentions > 0){
+    const hoisted = (guild.roles.get(message.roleMentions[0]).hoist) ? false : true;
+    guild.roles.get(message.roleMentions[0]).edit({ hoist : hoisted });
+}
+```
+
+The above takes a role (i.e. `<command key> @role`) and hoists/unhoists it. Unlike _message_.mentions, _message_.roleMentions does not return an array of objects, but a simple array of the IDs of any roles that are mentioned. Accordingly, we have to obtain the Role object from its ID; for this we can use `guild.roles.get(<ID>)` to get the object, and can then access Role.edit. We can use `.get(ID)` on any Collection (i.e. channels, members, or roles).
