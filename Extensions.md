@@ -635,3 +635,29 @@ if(message.roleMentions !== undefined && message.roleMentions > 0){
 ```
 
 The above takes a role (i.e. `<command key> @role`) and hoists/unhoists it. Unlike _message_.mentions, _message_.roleMentions does not return an array of objects, but a simple array of the IDs of any roles that are mentioned. Accordingly, we have to obtain the Role object from its ID; for this we can use `guild.roles.get(<ID>)` to get the object, and can then access Role.edit. We can use `.get(ID)` on any Collection (i.e. channels, members, or roles).
+
+```javascript
+const roleName = "Special";
+const myRole = guild.roles.find(rolefind => { return (rolefind.name == roleName ? true : false) });
+if(!myRole) {
+  channel.createMessage("The role " + roleName + " could not be found.");
+} else {
+  const hoisted = (myRole.hoist) ? false : true;
+  myRole.edit({ hoist : hoisted });
+}
+```
+
+The above uses [_Collection.find_](https://abal.moe/Eris/docs/Collection#function-find) to search the roles array for a role with the name *Special* and obtain its Role object. This works by applying a function (*rolefind*) to each role in the array, until the function evaluates to `true` (when the name of the role matches the predefined *roleName*) and then returns the object of this role. This will only return the first matching item, so if there were multiple roles of the same name, this code would be ineffective (although you could perhaps use Collection.filter). In any event, it is always safer to use the ID of a role/member/channel than its name.
+
+### Example: _user.addRole_
+
+```javascript
+var roleforeveryone = 'ROLE ID HERE';
+guild.members.map(usr => {
+if(usr.roles.indexOf(roleforeveryone) == -1) {
+    usr.addRole(roleforeveryone);
+}
+});
+```
+
+The above uses [_Collection.map_](https://abal.moe/Eris/docs/Collection#function-map) to find all members on the guild and, if they are not already a member of the role (defined by a given role ID), adds them to that role.
