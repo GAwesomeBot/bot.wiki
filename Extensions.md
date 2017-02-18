@@ -647,7 +647,9 @@ if(!myRole) {
 }
 ```
 
-The above uses [_Collection.find_](https://abal.moe/Eris/docs/Collection#function-find) to search the roles array for a role with the name *Special* and obtain its Role object. This works by applying a function (*rolefind*) to each role in the array, until the function evaluates to `true` (when the name of the role matches the predefined *roleName*) and then returns the object of this role. This will only return the first matching item, so if there were multiple roles of the same name, this code would be ineffective (although you could perhaps use Collection.filter). In any event, it is always safer to use the ID of a role/member/channel than its name.
+The above uses [_Collection.find_](https://abal.moe/Eris/docs/Collection#function-find) to search the roles array for a role with the name *Special* and obtain its Role object, then hoists/unhoists it.
+
+The Role is found by applying a function (*rolefind*) to each role in the array, until the function evaluates to `true` (when the name of the role matches the predefined *roleName*) and then returns the object of this role. This will only return the first matching item, so if there were multiple roles of the same name, this code would be ineffective (although you could perhaps use Collection.filter). In any event, it is always safer to use the ID of a role/member/channel than its name.
 
 ### Example: _user.addRole_
 
