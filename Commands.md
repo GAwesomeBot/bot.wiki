@@ -378,11 +378,13 @@ Runs an hourly AwesomePoints lottery. `start` begins a lottery in a channel. Use
 
 ### meme
 
-**Usage:** `meme image name|top text|bottom text`
+**Usage:** `search <query> or [<meme key>|]<top>[|<bottom>]`
 
 Dank memes are loved by many, but there’s never enough for everyone. With GAwesomeBot, you can create new memes using the `meme` command. Provide the name of the meme image, top text, and bottom text as parameters separated by `|`. For example, you could use `meme one doesn't simply|one does not simply|defeat gawesomebot`:
 
 ![gawesomebot meme](https://s27.postimg.org/7d2m8kazn/meme.jpg)
+
+You can also use `search <query` to search for meme keys.
 
 ### messages
 
