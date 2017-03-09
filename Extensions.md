@@ -403,9 +403,17 @@ Not included for timer extensions
 * **_addReaction_**: function that adds a reaction to the message. Takes a _reaction_ (unicode string or `emojiName:emojiID` if custom emoji) and optional _callback_.
 * **_removeReaction_**: function that removes a reaction from the message. Takes a _reaction_ (unicode string or `emojiName:emojiID` if custom emoji), optional _user ID_ (ID of the user to remove the reaction for) and optional _callback_. If no _user ID_ is specified, defaults to the bot.
 
+### `commandPrefix`
+
+Only for command extensions. The command prefix on the guild.
+
 ### `commandSuffix`
 
 Only for command extensions. The content of message after the command (may be undefined).
+
+### `commandKey`
+
+Only for command extensions. The key used to trigger the command.
 
 ### `guild`
 
