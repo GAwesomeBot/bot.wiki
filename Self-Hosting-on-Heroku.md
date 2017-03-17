@@ -2,7 +2,7 @@ Welcome to the sort-of-official AwesomeBot Community self-hosting guide for Hero
 **Please read the whole NON Heroku self hosting guide before this one so you already know what you will be doing! As it says in the first few lines of that guide, you will need deep knowledge of stuff to make this work!**
 
 ## Bugs
-* Right now, the web interface DOES NOT WORK when hosting on Heroku!* It's very probably super ez to fix but I don't know how. I will state later on in this guide how to configure the web interface before using it from Heroku.
+**Right now, the web interface DOES NOT WORK when hosting on Heroku!** It's very probably super ez to fix but I don't know how. I will state later on in this guide how to configure the web interface before using it from Heroku.
 
 ## Requirements
 * Basic knowledge at least of node.js, heroku, your OS, and the command line
