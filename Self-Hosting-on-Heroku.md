@@ -70,6 +70,8 @@ Finally, if there is no `Extensions` directory in your GAwesomeBot directory, pl
 ## Setting up MongoDB
 MongoDB is a non-SQL database that GAB uses to store all its server- and userdata in. *The other guide uses a local MongoDB instance, but we will use a cloud version to make it much easier.* 
 
+First, go to http://mlab.com and create an account. Then, make a **free** MongoDB, using a Google server when asked. Now go to your DB's page on mLab and go to the users tab. Create a username and password with all perms on the DB. At the top of the page you will see something like `mongodb://<dbuser>:<dbpassword>@blah145379.mlab.com:45379/blah`. Take that from *your* page, and change <dbuser> and <dbpassword> to the user account you just created. Now put that url thingie starting with `mongodb://` into the config.
+
 ## Setting up Heroku
 Heroku is a cloud app allowing for easy installs of this type of stuff, especially related to node.js, python, and more. We will use Heroku to host our app 24/7.
 
@@ -78,6 +80,17 @@ First, go to your GAwesomeBot folder and create a file named *exactly* `Procfile
 Once in there, run `heroku login` and sign in with your heroku account credentials. After you've logged in, run `heroku create APP_NAME_HERE`. This will create a Heroku App called APP_NAME_HERE in your heroku account and put a git remote in that local repo pointing to the Heroku App. (note: this will only work if you're using the dir you cloned this repo in... otherwise figure out how to start a local git repo in there first). 
 
 Now, do your first upload to Heroku! Type in `git add .`, then `git commit -m "DESCRIPTION_OF_CHANGES_` to record everything in your directory. When that's done, do the honours by running `git push heroku master`. This will upload everything to Heroku! If in future you ever change anything and want to reupload, do those 3 commands again (I recap: `git add .` > `git commit -m "DESCRIPTION_OF_CHANGES_` > `git push heroku master`).
+
+#### Bot Logs
+You can access your bot logs by going to the top right and pressing "More", then "View Logs".
+
+#### Restarting your Bot
+You can restart your bot by pressing "More" at the top right of your screen, then pressing "Restart All Dynos" and confirming in the dialog.
+
+#### Fixing an issue where your bot crashes
+If under your Bot logs it keeps crashing for "failing to connect to the web process within 60 seconds", go to the left, press "Resources". Then, under "Free Dynos", press the "Pencil" icon next to the "web" dyno/process and change the slider to OFF. Press confirm. After that, press the "pencil" icon again, but this time for the "worker" dyno/process and change *that* to ON. Press confirm, restart the bot (look above), and it shouldn't crash anymore. 
+
+If your bot crashes for another reason, mention me in the GAB server (look below).
 
 ## Installing packages & Running GAB
 You've just uploaded GAB to Heroku and Heroku will have automatically started your bot! Now, the web interface WILL NOT work from heroku. To use the web interface, go back with `cd` to your GAB directory and run `npm start`, then go to `http://0.0.0.0:8080` to access the web interface. *This does mean that the web interface will only be accessible when you are running it with this command!*
