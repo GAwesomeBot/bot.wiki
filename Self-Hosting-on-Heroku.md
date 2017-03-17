@@ -102,6 +102,6 @@ Talking about the wiki, writing one on your own is hard and time consuming. That
 There's a lot in there to play around with, have fun! (Warning: side effects of playing around with dangerous maintainer settings may include but are not limited to; permanent loss of hearing, spontaneous combustion of hosting machine, and a spooky curse)
 
 Alright, I __think__ that's it. I hope you've managed to setup your own instance of GAB running on a free Heroku dyno.
-If you have any problems, or feel the need to point out I'm an idiot and missed something, do so in [the community discord](http://unofficial.awesomebot.xyz) (mentioning @.JS#4522 for Heroku stuff and mentioning *noone* for normal GAB stuff)
+If you have any problems, or feel the need to point out I'm an idiot and missed something, do so in [the community discord](http://unofficial.awesomebot.xyz) (mentioning @.JS#4522 for Heroku stuff and mentioning `@King - Vlad#0815` for normal GAB stuff)
 
 Have fun self-hosting, AwesomeUsers!
