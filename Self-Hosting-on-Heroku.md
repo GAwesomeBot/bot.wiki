@@ -5,11 +5,11 @@ Welcome to the sort-of-official AwesomeBot Community self-hosting guide for Hero
 **Right now, the web interface DOES NOT WORK when hosting on Heroku!** It's very probably super ez to fix but I don't know how. I will state later on in this guide how to configure the web interface before using it from Heroku.
 
 ## Requirements
-* Basic knowledge at least of node.js, heroku, your OS, and the command line
-* Accept that the discord server isn't for Heroku hosting, so most people won't be able to help you. I advise you to find me on that server and ping me @.JS#4522 if you have any questions about *hosting GAB on Heroku* (don't ping me for q's about GAB)
+* Basic knowledge at least of Node.JS, Heroku, your OS, and the command line
+* Accept that the discord server isn't for Heroku hosting, so most people won't be able to help you. I advise you to find me on that server and ping me `@.JS#4522` if you have any questions about *hosting GAB on Heroku* (you can ping `@King - Vlad#0815` for GAB questions)
 * A Heroku account
-* A credit card connected to your Heroku account if you want the bot to be able to run 24/7 (without a CC you get 550 hrs/month, you get 450 hrs more with a CC. Heroku dynos (processes) sleep every 30 min of inactivity, and wake up for 30 min on any activity. Hours used is how much time a dyno is *active*.
-* node.js v6+, Heroku CLI, git CLI
+* A credit card connected to your Heroku account if you want the bot to be able to run 24/7 (without a CC you get 550 hours/month, you get 450 hours more with a CC. Heroku dynos (processes) sleep every 30 min of inactivity, and wake up for 30 min on any activity. Hours used is how much time a dyno is *active*.
+* Node.JS v6+, Heroku CLI, Git CLI
 
 ## Setting up a discord bot
 First of all, we need to setup a discord application and tie a bot account to that application.
@@ -19,27 +19,27 @@ After that, click on "Add Redirect" underneath "Redirect URI(s)" and enter "http
 After the application has been created, click "Create a Bot User". Then take note of your Client ID, Client Secret, and bot Token.
 
 ## Downloading & Configuring AB
-First, create a folder in which you want to host AB, go into that dir, and run
-`git clone https://github.com/GilbertGobbels/GAwesomeBot .`
-You should now have GAB's files in the dir you're currently in. For the rest of the guide, we're gonna assume you stay in this dir unless told otherwise.
+First, create a folder in which you want to host AB, go into that directory, and run
+`git clone https://github.com/GilbertGobbels/GAwesomeBot`.
+You should now have GAB's files in the directory you're currently in. For the rest of the guide, we're gonna assume you stay in this directory unless told otherwise.
 
-NB: If you wish to download only a specific branch, such as the GAB development branch, you may instead run `git clone -b development https://github.com/GilbertGobbels/GAwesomeBot .`
+NB: If you wish to download only a specific branch, such as the GAB development branch, you may instead run `git clone -b development https://github.com/GilbertGobbels/GAwesomeBot`.
 
 Open Configuration/config.json and fill in the following values as shown:
 * platform: Leave as "discord"
 * shard\_count: The amount of shards the bot should be using when connecting to discord. I'd say around 4 is fine but it heavily depends on the amount of servers your bot is supposed to join. You should calculate shards based off **no. of servers / 1000**, or one shard per thousand servers.
-* hosting\_url: `http://0.0.0.0:8080/` (this is usually the URL where GAB brings you when using the web interface, 0.0.0.0 lets Heroku host the app without crashing. however, you won't be able to access the WI if it's running from Heroku)
-* http\_port: This doesn't matter for us. Leave it as the def. 
-* https\_port: This doesn't matter for us. Leave it as the def. **development branch only**
-* cert: This doesn't matter for us. Leave it as the def. **development branch only**
-* privKey: This doesn't matter for us. Leave it as the def. **development branch only**
-* httpsRedirect: This doesn't matter for us. Leave it as the def. **development branch only**
-* server\_ip: Here use 0.0.0.0. As I said above, this lets heroku run it without crashing.
+* hosting\_url: `http://0.0.0.0:8080/` (this is usually the URL where GAB brings you when using the web interface, 0.0.0.0 lets Heroku host the app without crashing. however, you won't be able to access the web interface if it's running from Heroku)
+* http\_port: This doesn't matter for us. Leave it as the default. 
+* https\_port: This doesn't matter for us. Leave it as the default. **development branch only**
+* cert: This doesn't matter for us. Leave it as the default. **development branch only**
+* privKey: This doesn't matter for us. Leave it as the default. **development branch only**
+* httpsRedirect: This doesn't matter for us. Leave it as the default. **development branch only**
+* server\_ip: Here use 0.0.0.0. As I said above, this lets Heroku run it without crashing.
 * db\_url: Find this when setting up mLab's MongoDB instance later, then come back and fill it in.
 * maintainers: An array containing the Discord User IDs of your bot maintainers. Maintainers are like global bot admins. Besides, they can control the maintainer console which includes options to (among others) set Wiki Maintainers, edit the bot's profile (name/avatar/playing message), set more maintainers/remove others and manage servers (force the bot to leave servers, send a message to a server, etc.). They can also create wiki articles and blog posts. **Bot Maintainers have great power over your bot and control the admin panel of all servers your bot has joined. It is VERY important to keep your maintainer list as small as possible to avoid abuse of power. When finding a self-hosted bot, make sure this is the case on the instance in question.** Example: `["108892284119977984"]`
 * header\_image: Set this to header-bg.jpg
 * pm\_forward: Set this to true if you want GAwesomeBot to PM all maintainers all PM's that he receives. Set this to false if you don't want this.
-* oauth\_link: https://discordapp.com/oauth2/authorize?&client_id=YOUR_CLIENT_ID&scope=bot&permissions=470019135 < Use that, changing YOUR_CLIENT_ID with the client ID for your bot app
+* oauth\_link: `https://discordapp.com/oauth2/authorize?&client_id=YOUR_CLIENT_ID&scope=bot&permissions=470019135` < Use that, changing YOUR_CLIENT_ID with the client ID for your bot app
 * discord\_link: The link to whatever discord server you want the discord buttons on your web interface to point to.
 * donate\_charities: The charities you want the donate button to point to. This value should be an array of JSON objects in this template: ``` {
 	donate_url: "http://example.com/link/to/charity/donation",
@@ -68,18 +68,18 @@ Close and save auth.json. If you don't want to use a certain feature (such as wo
 Finally, if there is no `Extensions` directory in your GAwesomeBot directory, please create one (there is no need to put any files in there, but the empty directory must **exist** otherwise extensions will not save).
 
 ## Setting up MongoDB
-MongoDB is a non-SQL database that GAB uses to store all its server- and userdata in. *The other guide uses a local MongoDB instance, but we will use a cloud version to make it much easier.* 
+MongoDB is a non-SQL database that GAB uses to store all its server and userdata in. *The other guide uses a local MongoDB instance, but we will use a cloud version to make it much easier.* 
 
-First, go to http://mlab.com and create an account. Then, make a **free** MongoDB, using a Google server when asked. Now go to your DB's page on mLab and go to the users tab. Create a username and password with all perms on the DB. At the top of the page you will see something like `mongodb://<dbuser>:<dbpassword>@blah145379.mlab.com:45379/blah`. Take that from *your* page, and change <dbuser> and <dbpassword> to the user account you just created. Now put that url thingie starting with `mongodb://` into the config.
+First, go to http://mlab.com and create an account. Then, make a **free** MongoDB, using a Google server when asked. Now go to your DB's page on mLab and go to the users tab. Create a username and password with all perms on the DB. At the top of the page you will see something like `mongodb://<dbuser>:<dbpassword>@blah145379.mlab.com:45379/blah`. Take that from *your* page, and change <dbuser> and <dbpassword> to the user account you just created. Now put that URL starting with `mongodb://` into the config. It should look like `db\_url: "mongodb://<dbuser>:<dbpassword>@blah145379.mlab.com:45379"`, but that's just an example
 
 ## Setting up Heroku
-Heroku is a cloud app allowing for easy installs of this type of stuff, especially related to node.js, python, and more. We will use Heroku to host our app 24/7.
+Heroku is a cloud app allowing for easy installs of this type of stuff, especially related to Node.JS, Python, and more. We will use Heroku to host our app 24/7.
 
 First, go to your GAwesomeBot folder and create a file named *exactly* `Procfile`, with NO extension whatsoever. It should be a text file containing *only* `worker: npm start`. Second, go to the [Heroku website](http://heroku.com) and create an account. Then, go to your command line, whether that's Terminal on Mac, CMD on Windows, or something else, and use `cd PATH_HERE` to navigate to your GAwesomeBot folder. 
 
-Once in there, run `heroku login` and sign in with your heroku account credentials. After you've logged in, run `heroku create APP_NAME_HERE`. This will create a Heroku App called APP_NAME_HERE in your heroku account and put a git remote in that local repo pointing to the Heroku App. (note: this will only work if you're using the dir you cloned this repo in... otherwise figure out how to start a local git repo in there first). 
+Once in there, run `heroku login` and sign in with your Heroku account credentials. After you've logged in, run `heroku create APP_NAME_HERE`. This will create a Heroku App called APP_NAME_HERE in your Heroku account and put a git remote in that local repo pointing to the Heroku App. (note: this will only work if you're using the directory you cloned this repo in... otherwise figure out how to start a local git repo in there first). 
 
-Now, do your first upload to Heroku! Type in `git add .`, then `git commit -m "DESCRIPTION_OF_CHANGES_` to record everything in your directory. When that's done, do the honours by running `git push heroku master`. This will upload everything to Heroku! If in future you ever change anything and want to reupload, do those 3 commands again (I recap: `git add .` > `git commit -m "DESCRIPTION_OF_CHANGES_` > `git push heroku master`).
+Now, do your first upload to Heroku! Type in `git add .`, then `git commit -m "DESCRIPTION_OF_CHANGES_` to record everything in your directory. When that's done, do the honours by running `git push heroku master`. This will upload everything to Heroku! If in future you ever change anything and want to re-upload, do those 3 commands again (I recap: `git add .` > `git commit -m "DESCRIPTION_OF_CHANGES_` > `git push heroku master`).
 
 #### Bot Logs
 You can access your bot logs by going to the top right and pressing "More", then "View Logs".
@@ -93,7 +93,7 @@ If under your Bot logs it keeps crashing for "failing to connect to the web proc
 If your bot crashes for another reason, mention me in the GAB server (look below).
 
 ## Installing packages & Running GAB
-You've just uploaded GAB to Heroku and Heroku will have automatically started your bot! Now, the web interface WILL NOT work from heroku. To use the web interface, go back with `cd` to your GAB directory and run `npm start`, then go to `http://0.0.0.0:8080` to access the web interface. *This does mean that the web interface will only be accessible when you are running it with this command!*
+You've just uploaded GAB to Heroku and Heroku will have automatically started your bot! Now, the web interface WILL NOT work from Heroku. To use the web interface, go back with `cd` to your GAB directory and run `npm start`, then go to `http://0.0.0.0:8080` to access the web interface. *This does mean that the web interface will only be accessible when you are running it with this command!*
 #### Creating a first wiki article
 We all know some links in the GAB Web Interface are broken. And while fixes are on the way, it's best to create a wiki article simply called "Home" to hotfix most problems.
 #### Setting wiki contributors
@@ -101,7 +101,7 @@ Talking about the wiki, writing one on your own is hard and time consuming. That
 #### Check out the maintainer's console
 There's a lot in there to play around with, have fun! (Warning: side effects of playing around with dangerous maintainer settings may include but are not limited to; permanent loss of hearing, spontaneous combustion of hosting machine, and a spooky curse)
 
-Alright, I __think__ that's it. I hope you've managed to setup your own instance of GAB running on a free Heroku dyno.
+Alright, I __think__ that's it. I hope you've managed to setup your own instance of GAB running on a free Heroku Dyno.
 If you have any problems, or feel the need to point out I'm an idiot and missed something, do so in [the community discord](http://unofficial.awesomebot.xyz) (mentioning @.JS#4522 for Heroku stuff and mentioning `@King - Vlad#0815` for normal GAB stuff)
 
 Have fun self-hosting, AwesomeUsers!
