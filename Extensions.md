@@ -290,15 +290,15 @@ This is the information held about a user on the Bot globally, distinct from any
 
 ### `extension.store`
 
-This is how extensions save data between runs. The `extension.store` variable returns a JSON object in which you can store number, string, and array values corresponding to keys. Modifying this variable does not actually save changes; use [`extension.writeStore`](#extensionwritestore) for that.
+This is how extensions save data between runs. The `extension.store` variable returns a JSON object in which you can store number, string, and array values corresponding to keys. Modifying this variable does not actually save changes; use [`extension.writeStore`](#extensionwritestore) for that. Returns `undefined` if empty (i.e. if no data previously written to the extension store with `extension.writeStore` [below]).
 
 ### _`extension.writeStore(key, value, callback)`_
 
-Use this method to actually save changes to `extension.store`. It accepts a _key_ and a _value_, which are written to the bot's config file. Returns the updated `extension.store` via optional callback.
+Use this method to actually save changes to `extension.store`. It accepts a _key_ and a _value_, which are written to the bot's config file. Returns the updated `extension.store` via callback.
 
 ### _`extension.deleteStore(key, callback)`_
 
-Deletes a _key_ from `extension.store`. Returns the updated `extension.store` via optional callback.
+Deletes a _key_ from `extension.store`. Returns the updated `extension.store` via callback.
 
 ### _`rss`_
 
