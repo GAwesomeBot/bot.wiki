@@ -206,7 +206,7 @@ Extensions have about 10 seconds to run and are responsible for sending messages
 * **permission**: the guild-wide permissions of the member in the form of a [permissions object](https://abal.moe/Eris/docs/Permission). Also see [role](#role).permissions below.
 * **voiceState**: the voice state of the member. Returns a [VoiceState object](https://abal.moe/Eris/docs/VoiceState)
 * **_addRole_**: function that adds the member to a role. Takes a _role ID_.
-* **_removeRole_**: function that removes the member from a role. Takes a _role ID_.z
+* **_removeRole_**: function that removes the member from a role. Takes a _role ID_.
 * **_kick_**: function that kicks the user from the guild. Takes an optional _callback_.
 * **_ban_**:  function that bans the member from the guild and deletes _x_ days of messages by that member. Takes _deleteMessageDays_ (number of days to delete messages for), and optional _callback_.
 * **_unban_**: function that unbans the member from the guild. Takes an optional _callback_.
