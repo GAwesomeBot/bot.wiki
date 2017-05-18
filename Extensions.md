@@ -366,7 +366,6 @@ Google Image Search method using the Custom Search API that accepts these argume
   * **channel id**: the ID of the channel to listen in
   * **user id**: the ID of the user whose messages to listen to
   * _**filter**_: an optional function. If provided, awaitMessage will listen to all messages from the user in the given channel and pass them to the filter function. If your filter function returns true, the callback function will be triggered and awaitMessage will stop listening.
-  * _**filter**_: an optional function. If provided, awaitMessage will listen to all messages from the user in the given channel and pass them to the filter function. If your filter function returns true, the callback function will be triggered and awaitMessage will stop listening.
   \
   If no filter is provided, awaitMessage will listen for a single message from the user in the given channel, and then trigger your callback function.
   * _**callback**_: receives the specified user's message(s) from the channel, whether filtered or not.
