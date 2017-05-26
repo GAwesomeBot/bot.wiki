@@ -27,7 +27,7 @@ Now, it's time to decide what branch you want to be running. We've got plenty of
 * Development: This branch should not be used for production! But only if you want to help us out developing GAB!
 
 First, create a folder in which you want to host AB, go into that dir, and run
-`git clone https://github.com/GilbertGobbels/GAwesomeBot .` for the stable branch.
+`git clone -b master https://github.com/GilbertGobbels/GAwesomeBot .` for the stable branch.
 You should now have GAB's files in the dir you're currently in. For the rest of the guide, we're gonna assume you stay in this dir unless told otherwise.
 
 If you wish to download the experimental branch, you should run the following instead `git clone -b experimental https://github.com/GilbertGobbels/GAwesomeBot .` and for development, just swap out `experimental` with `development`. Easy peasy!
