@@ -21,7 +21,7 @@ After the application has been created, click "Create a Bot User". Then take not
 NB: If you plan to run your bot with SSL (see below), don't forget to add an additional redirect URL: "http**s**://YOURDOMAIN.ORIP:HTTPSPORT/login/callback" (you can add more than one). 
 
 ## Downloading & Configuring AB
-Now, first of all, it's time to decide what branch you want to be running. We've got plenty of options!* 
+Now, it's time to decide what branch you want to be running. We've got plenty of options!* 
 * Master: For all those of you who want to be snug and comfortable with your safe and stable GAB instance.
 * Experimental: If you want to catch new features and enhancements before all the stable losers, choose this branch! Be aware that these new features and enhancements may contain more bugs than the stable branch.
 * Development: This branch should not be used for production! But only if you want to help us out developing GAB!
