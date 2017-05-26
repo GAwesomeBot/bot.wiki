@@ -1,13 +1,13 @@
-Welcome to the sort-of-official AwesomeBot Community self-hosting guide™!
-If you're just here for the bot, and don't really like all the tech talk, just visit the [official GAwesomeBot](https://bot.gilbertgobbels.xyz:8008/) page and click 'Add' to invite an awesome instance of AwesomeBot V4.
+Welcome to the GAwesomeBot Community self-hosting guide™!
+If you're just here for the bot, and don't really like all the tech talk, just visit the [official GAwesomeBot](https://bot.gilbertgobbels.xyz/) page and click 'Add' to invite GAwesomeBot to your server.
 
-For all the people who *are* interested in setting up AwesomeBot, and don't mind getting their hands dirty in CLI's, environments, configuration, non-SQL Databases and a buttload of exceptions; come along! If you did not understand any of what I just said, I recommend you reconsider line 2 of this article.
-**But seriously. It is important that you question yourself in terms of experience with hosting node.js applications that rely on more than just a "node bot.js". If you don't understand anything happening in this guide, it is most likely your fault rather than ours. Drop a message in the #self-hosting discord channel, but don't always expect to be helped.**
+For all the people who *are* interested in setting up GAwesomeBot, and don't mind getting their hands dirty in CLI's, environments, configuration, non-SQL Databases and a buttload of exceptions; come along! If you did not understand any of what I just said, I recommend you reconsider line 2 of this article.
+**But seriously. It is important that you question yourself in terms of experience with hosting node.js applications that rely on more than just a "node bot.js". If you don't understand anything happening in this guide, it is most likely your fault rather than ours. Drop a message in the #self-hosting discord channel if you're having trouble, but don't always expect to be helped.**
 Right, let's get started;
 ## Requirements
-* Knowledge about node.js, mongodb, a shell like bash, the OS you're hosting AB on and some more general sysadmin knowledge can't hurt.
-* Acceptance of the fact that we are not always able to help you in the discord server. Ask questions? Go ahead. Ping specific people/roles multiple times? Go to mee6 pls
-* A VPS if you want your bot to be online 24/7 and accessible for the public. You *can* use a local machine for hosting, but you would need to forward ports to allow others to connect to your bot's web interface, and keep the machine on all night if you want the bot to be online 24/7.
+* Knowledge about node.js, mongodb, a shell like bash, the OS you're hosting GAB on and some more general sysadmin knowledge can't hurt.
+* Acceptance of the fact that we are not always able to help you in the discord server. Ask questions? Go ahead. Ping specific people/roles multiple times? Big no no.
+* A server of sorts if you want your bot to be online 24/7 and accessible for the public. You *can* use a local machine for hosting, but you would need to forward ports to allow others to connect to your bot's web interface, and keep the machine on all night if you want the bot to be online 24/7. Don't have money for all those crazy server thingies? Check out our heroku self-hosting guide.
 * If you don't want to share your IP address, you will need a domain (preferably proxied by a service like [Cloudflare](https://www.cloudflare.com)).
 * A setup instance of node.js v6 or newer.
 
@@ -21,11 +21,18 @@ After the application has been created, click "Create a Bot User". Then take not
 NB: If you plan to run your bot with SSL (see below), don't forget to add an additional redirect URL: "http**s**://YOURDOMAIN.ORIP:HTTPSPORT/login/callback" (you can add more than one). 
 
 ## Downloading & Configuring AB
+Now, first of all, it's time to decide what branch you want to be running. We've got plenty of options!* 
+* Master: For all those of you who want to be snug and comfortable with your safe and stable GAB instance.
+* Experimental: If you want to catch new features and enhancements before all the stable losers, choose this branch! Be aware that these new features and enhancements may contain more bugs than the stable branch.
+* Development: This branch should not be used for production! But only if you want to help us out developing GAB!
+
 First, create a folder in which you want to host AB, go into that dir, and run
-`git clone https://github.com/GilbertGobbels/GAwesomeBot .`
+`git clone https://github.com/GilbertGobbels/GAwesomeBot .` for the stable branch.
 You should now have GAB's files in the dir you're currently in. For the rest of the guide, we're gonna assume you stay in this dir unless told otherwise.
 
-NB: If you wish to download only a specific branch, such as the GAB development branch, you may instead run `git clone -b development https://github.com/GilbertGobbels/GAwesomeBot .`
+If you wish to download the experimental branch, you should run the following instead `git clone -b experimental https://github.com/GilbertGobbels/GAwesomeBot .` and for development, just swap out `experimental` with `development`. Easy peasy!
+
+NB: If you are on the development branch, GAB's updating system will be disabled. If you want to catch the newest files, you're going to have to use git.
 
 Open Configuration/config.json and fill in the following values as shown:
 * platform: Leave as "discord"
