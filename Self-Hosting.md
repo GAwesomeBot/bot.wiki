@@ -48,6 +48,8 @@ Open Configuration/config.json and fill in the following values as shown:
 * maintainers: An array containing the Discord User IDs of your bot maintainers. Maintainers are like global bot admins. Besides, they can control the maintainer console which includes options to (among others) set Wiki Maintainers, edit the bot's profile (name/avatar/playing message), set more maintainers/remove others and manage servers (force the bot to leave servers, send a message to a server, etc.). They can also create wiki articles and blog posts. **Bot Maintainers have great power over your bot and control the admin panel of all servers your bot has joined. It is VERY important to keep your maintainer list as small as possible to avoid abuse of power. When finding a self-hosted bot, make sure this is the case on the instance in question.** Example: `["108892284119977984"]`
 * header\_image: set this to header-bg.jpg
 * pm\_forward: Set this to true if you want GAwesomeBot to PM all maintainers all PM's that he receives. Set this to false if you don't want this.
+* version: You should NOT modify this value. Doing so will disable your updater.
+* branch: This value should ONLY be modified if you are running a development instance.
 * oauth\_link: https://discordapp.com/oauth2/authorize?&client\_id=YOUR\_CLIENT\_ID&scope=bot&permissions=470019135
 * discord\_link: The link to whatever discord server you want the discord buttons on your web interface to point to.
 * donate\_charities: The charities you want the donate button to point to. This value should be an array of JSON objects in this template: ``` {
