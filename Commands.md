@@ -384,7 +384,7 @@ Dank memes are loved by many, but there’s never enough for everyone. With GAwe
 
 ![gawesomebot meme](https://s27.postimg.org/7d2m8kazn/meme.jpg)
 
-You can also use `search <query` to search for meme keys.
+You can also use `search <query>` to search for meme keys.
 
 ### messages
 
@@ -545,7 +545,7 @@ If you have created a text channel with this command, you may run `room` in that
 
 **Usage:** `rss <feed name or URL> [<limit>]`
 
-Gets the top _n_ articles from an RSS feed. Feed names are registered per-server, with the one default being `gnews` for Google News. Bot admins may have added additional RSS feeds in the server (under *Commands* -> *Command List* -> *RSS Feeds* in the admin panel); you can view these by running the rss command on its own. You can also provide a full RSS feed URL for other feeds. The `limi` is a value between 1-5 and defaults to 5 if it is not provided. The response for this command will include the title of each RSS article.
+Gets the top _n_ articles from an RSS feed. Feed names are registered per-server, with the one default being `gnews` for Google News. Bot admins may have added additional RSS feeds in the server (under *Commands* -> *Command List* -> *RSS Feeds* in the admin panel); you can view these by running the rss command on its own. You can also provide a full RSS feed URL for other feeds. The `limit` is a value between 1-5 and defaults to 3 if it is not provided. The response for this command will include the title of each RSS article.
 
 ### say
 
