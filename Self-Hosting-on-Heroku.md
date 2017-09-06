@@ -6,7 +6,7 @@ Welcome to the sort-of-official AwesomeBot Community self-hosting guide for Hero
 
 ## Requirements
 * Basic knowledge at least of Node.JS, Heroku, your OS, and the command line
-* Accept that the discord server isn't for Heroku hosting, so most people won't be able to help you. I advise you to find me on that server and ping me `@.JS#4522` if you have any questions about *hosting GAB on Heroku* (you can ping `@King - Vlad#0815` for GAB questions)
+* Accept that the discord server isn't for Heroku hosting, so most people won't be able to help you. I advise you to go to https://dotjs.co if you have questions about hosting on Heroku if you have any questions about *hosting GAB on Heroku* (you can ping `@King - Vlad#0815` for GAB questions)
 * A Heroku account
 * A credit card connected to your Heroku account if you want the bot to be able to run 24/7 (without a CC you get 550 hours/month, you get 450 hours more with a CC. Heroku dynos (processes) sleep every 30 min of inactivity, and wake up for 30 min on any activity. Hours used is how much time a dyno is *active*.
 * Node.JS v6+, Heroku CLI, Git CLI
@@ -102,6 +102,6 @@ Talking about the wiki, writing one on your own is hard and time consuming. That
 There's a lot in there to play around with, have fun! (Warning: side effects of playing around with dangerous maintainer settings may include but are not limited to; permanent loss of hearing, spontaneous combustion of hosting machine, and a spooky curse)
 
 Alright, I __think__ that's it. I hope you've managed to setup your own instance of GAB running on a free Heroku Dyno.
-If you have any problems, or feel the need to point out I'm an idiot and missed something, do so in [the community discord](http://unofficial.awesomebot.xyz) (mentioning @.JS#4522 for Heroku stuff and mentioning `@King - Vlad#0815` for normal GAB stuff)
+If you have any problems, or feel the need to point out I'm an idiot and missed something, do so in [the community discord](http://unofficial.awesomebot.xyz) (go to https://dotjs.co and DM dotJS for Heroku stuff and mentioning `@King - Vlad#0815` for normal GAB stuff)
 
 Have fun self-hosting, AwesomeUsers!
