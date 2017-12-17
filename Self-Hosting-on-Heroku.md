@@ -1,9 +1,6 @@
 Welcome to the sort-of-official AwesomeBot Community self-hosting guide for Heroku™!
 **Please read the whole NON Heroku self hosting guide before this one so you already know what you will be doing! As it says in the first few lines of that guide, you will need deep knowledge of stuff to make this work!**
 
-## Bugs
-**Right now, the web interface DOES NOT WORK when hosting on Heroku!** It's very probably super ez to fix but I don't know how. I will state later on in this guide how to configure the web interface before using it from Heroku.
-
 ## Requirements
 * Basic knowledge at least of Node.JS, Heroku, your OS, and the command line
 * Accept that the discord server isn't for Heroku hosting, so most people won't be able to help you. I advise you to go to https://dotjs.co if you have questions about hosting on Heroku if you have any questions about *hosting GAB on Heroku* (you can ping `@King - Vlad#0815` for GAB questions)
@@ -28,13 +25,13 @@ NB: If you wish to download only a specific branch, such as the GAB development 
 Open Configuration/config.json and fill in the following values as shown:
 * platform: Leave as "discord"
 * shard\_count: The amount of shards the bot should be using when connecting to discord. I'd say around 4 is fine but it heavily depends on the amount of servers your bot is supposed to join. You should calculate shards based off **no. of servers / 1000**, or one shard per thousand servers.
-* hosting\_url: `http://0.0.0.0:8080/` (this is usually the URL where GAB brings you when using the web interface, 0.0.0.0 lets Heroku host the app without crashing. however, you won't be able to access the web interface if it's running from Heroku)
+* hosting\_url: `http://[yourappname].herokuapp.com/` (this is usually the URL where GAB brings you when using the web interface.)
 * http\_port: This doesn't matter for us. Leave it as the default. 
 * https\_port: This doesn't matter for us. Leave it as the default. **development branch only**
 * cert: This doesn't matter for us. Leave it as the default. **development branch only**
 * privKey: This doesn't matter for us. Leave it as the default. **development branch only**
 * httpsRedirect: This doesn't matter for us. Leave it as the default. **development branch only**
-* server\_ip: Here use 0.0.0.0. As I said above, this lets Heroku run it without crashing.
+* server\_ip: Here use 0.0.0.0. This lets Heroku run it without crashing.
 * db\_url: Find this when setting up mLab's MongoDB instance later, then come back and fill it in.
 * maintainers: An array containing the Discord User IDs of your bot maintainers. Maintainers are like global bot admins. Besides, they can control the maintainer console which includes options to (among others) set Wiki Maintainers, edit the bot's profile (name/avatar/playing message), set more maintainers/remove others and manage servers (force the bot to leave servers, send a message to a server, etc.). They can also create wiki articles and blog posts. **Bot Maintainers have great power over your bot and control the admin panel of all servers your bot has joined. It is VERY important to keep your maintainer list as small as possible to avoid abuse of power. When finding a self-hosted bot, make sure this is the case on the instance in question.** Example: `["108892284119977984"]`
 * header\_image: Set this to header-bg.jpg
@@ -75,7 +72,7 @@ First, go to http://mlab.com and create an account. Then, make a **free** MongoD
 ## Setting up Heroku
 Heroku is a cloud app allowing for easy installs of this type of stuff, especially related to Node.JS, Python, and more. We will use Heroku to host our app 24/7.
 
-First, go to your GAwesomeBot folder and create a file named *exactly* `Procfile`, with NO extension whatsoever. It should be a text file containing *only* `worker: npm start`. Second, go to the [Heroku website](http://heroku.com) and create an account. Then, go to your command line, whether that's Terminal on Mac, CMD on Windows, or something else, and use `cd PATH_HERE` to navigate to your GAwesomeBot folder. 
+First, go to your GAwesomeBot folder and create a file named *exactly* `Procfile`, with NO extension whatsoever. It should be a text file containing *only* `web: npm start`. Second, go to the [Heroku website](http://heroku.com) and create an account. Then, go to your command line, whether that's Terminal on Mac, CMD on Windows, or something else, and use `cd PATH_HERE` to navigate to your GAwesomeBot folder. 
 
 Once in there, run `heroku login` and sign in with your Heroku account credentials. After you've logged in, run `heroku create APP_NAME_HERE`. This will create a Heroku App called APP_NAME_HERE in your Heroku account and put a git remote in that local repo pointing to the Heroku App. (note: this will only work if you're using the directory you cloned this repo in... otherwise figure out how to start a local git repo in there first). 
 
@@ -92,8 +89,49 @@ If under your Bot logs it keeps crashing for "failing to connect to the web proc
 
 If your bot crashes for another reason, mention me in the GAB server (look below).
 
+## Fixing the Web Server on Heroku
+The bot should now run on Heroku! However, if you want the web dashboard to work, you must follow these steps. First, go to the Web folder and open WebServer.js in a text editor. Find line 189 and select everything until `//Setup socket.io for dashboard`. Replace what you've selected with this:
+```
+	 // Open web interface
+    var newHttpsPort = process.env.PORT || config.httpsPort;
+    function requireHTTPS(req, res, next) {
+        if (!req.secure) {
+            if (process.env.NODE && ~process.env.NODE.indexOf("heroku")){
+                return res.redirect('https://'+ req.hostname + req.url);
+            }else{
+                return res.redirect('https://'+ req.hostname + ":" + newHttpsPort + req.url);
+            }
+        }
+        next();
+    }
+    if (config.cert && config.privKey && config.httpsPort) {
+        if (config.httpsRedirect) {
+            app.use(requireHTTPS);
+        }
+        const privKey = fs.readFileSync(config.privKey, "utf8", function(err) {if (err) winston.error(err)});
+        const cert = fs.readFileSync(config.cert, "utf8", function(err) {if (err) winston.error(err)});
+        const credentials = {
+            key: privKey,
+            cert: cert
+        }
+        var httpsServer = https.createServer(credentials, app);
+        httpsServer.listen(config.httpsPort, () => {
+            winston.info(`Opened https web interface on ${config.server_ip}:${config.httpsPort}`);
+        });
+    }
+    var newPort = process.env.PORT || config.httpPort;
+    const server = app.listen(newPort, config.server_ip, () => {
+        winston.info(`Opened http web interface on ${config.server_ip}:${newPort}`);
+        process.setMaxListeners(0);
+    });
+
+// Setup socket.io for dashboard
+```
+Now your web dashboard should run on Heroku! Enjoy!
+Thanks to `BrownZFilmZ#9832` for this snippet of code.
+
 ## Installing packages & Running GAB
-You've just uploaded GAB to Heroku and Heroku will have automatically started your bot! Now, the web interface WILL NOT work from Heroku. To use the web interface, go back with `cd` to your GAB directory and run `npm start`, then go to `http://0.0.0.0:8080` to access the web interface. *This does mean that the web interface will only be accessible when you are running it with this command!*
+You've just uploaded GAB to Heroku and Heroku will have automatically started your bot! 
 #### Creating a first wiki article
 We all know some links in the GAB Web Interface are broken. And while fixes are on the way, it's best to create a wiki article simply called "Home" to hotfix most problems.
 #### Setting wiki contributors
