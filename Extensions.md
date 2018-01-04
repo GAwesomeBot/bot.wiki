@@ -269,7 +269,7 @@ Extensions have about 10 seconds to run and are responsible for sending messages
       * **reason**: the reason for the strike
       * **timestamp**: timestamp of when the strike was issued
 
-### UserDocument (Global)
+### UserDocument (Global) **To be removed**
 
 This is the information held about a user on the Bot globally, distinct from any information held on the individual server where the extension is running.
 
@@ -300,6 +300,8 @@ Use this method to actually save changes to `extension.store`. It accepts a _key
 
 Deletes a _key_ from `extension.store`. Returns the updated `extension.store` via callback.
 
+**Extension Store is to be fully revamped in 4.1. Further information to come**
+
 ### _`rss`_
 
 An alias to [npm](#npm-modules)'s `feed-read`'s feed function, which takes the following arguments:
@@ -323,6 +325,7 @@ Pre-authenticated [imgur-node-api](https://www.npmjs.com/package/imgur-node-api)
 
 * **image**: the URL of the image to be uploaded
 * _**callback**_: function that takes an _error_ and _result_
+**To be removed**
 
 ### _`gif`_
 
@@ -331,6 +334,7 @@ Giphy search method that takes the following arguments:
 * **query**: string of search terms, in English
 * **rating**: `y`, `g`, `pg`, `pg-13`, or `r`
 * _**callback**_: function that takes a _url_
+**To be removed**
 
 ### _`image`_
 
@@ -340,27 +344,28 @@ Google Image Search method using the Custom Search API that accepts these argume
 * **safe**: Google SafeSearch (boolean)
 * **num**: number of results to fetch, between 1 and 25
 * _**callback**_: function that takes a _url_
+**To be removed**
 
 ### `bot`
 
 * **user**: the bot [user](#user) object.
 * **guilds**: the number of guilds (that's Discord talk for 'servers') the bot is on.
 * **users**: the number of users the bot is serving.
-* **connectionUptime**: the period of time the bot has been running, in milliseconds. e.g. `88647426`.
-* **uptime**: the period of time the bot has been running, in seconds. e.g. `88647.426` would mean an uptime of 88647 seconds and 426 milliseconds. Returns the same number as _connectionUptime_ but divided by 1000.
+* **connectionUptime**: the period of time the bot has been running, in milliseconds. e.g. `88647426`. **To be renamed to `uptime`**
+* **uptime**: the period of time the bot has been running, in seconds. e.g. `88647.426` would mean an uptime of 88647 seconds and 426 milliseconds. Returns the same number as _connectionUptime_ but divided by 1000. **To be removed**
 * **_isMuted_**: function that takes a [_channel_](#channel) and [_member_](#member) and checks whether a user is muted in the channel (returns a boolean).
 * **_muteMember_**: function that takes a [_channel_](#channel), [_member_](#member) and _callback_, and mutes the user.
 * **_unmuteMember_**: function that unmutes a user. Usage is the same as for _muteMember_.
-* **getMember**: function to find a user on the guild by username, ID etc. Takes a _string_ and if found, returns a [_member_](#member) object.
-* **_getMemberName_:** takes a _user id_ and _ignorenick_ (boolean) and returns the member's username. If the member has a nickname on the guild, this will be returned instead of their username. If _ignorenick_ is specified and is `true`, returns the member's username.
-* **_getMemberAdminLevel_**: takes a _user id_ and returns the [Admin Level](#admin-console) for the user on the guild (returns 0/1/2/3/4).
-* **_getMemberData_**: takes a _usrid_ and _callback_, returning the user's [MemberDocument](#memberdocument) to the callback.
-* **_addMemberStrike_**: function to strike a user from within an extension. Takes a _user id_, _reason_, and _callback_.
-* **_setMemberDataKey_**: Creates or updates a field in the user's profile_ fields array under the user's [MemberDocument](#memberdocument). Takes a _user id_, _key_, _value_, and _callback_.
-* **_deleteMemberDataKey_**: Deletes a field in the user's profile_ fields array under the user's [MemberDocument](#memberdocument). Takes a _user id_, _key_, and _callback_.
-* **_getUserData_**: Takes a _usrid_ and _callback_, returning a user's [UserDocument](#userdocumentglobal) to the callback.
+* **getMember**: function to find a user on the guild by username, ID etc. Takes a _string_ and if found, returns a [_member_](#member) object. **To be renamed to `findMember`**
+* **_getMemberName_:** takes a _user id_ and _ignorenick_ (boolean) and returns the member's username. If the member has a nickname on the guild, this will be returned instead of their username. If _ignorenick_ is specified and is `true`, returns the member's username. **To be renamed to `displayName` and moved to [member](#member)**
+* **_getMemberAdminLevel_**: takes a _user id_ and returns the [Admin Level](#admin-console) for the user on the guild (returns 0/1/2/3/4). **To be modified: Level 4 removed**
+* **_getMemberData_**: takes a _usrid_ and _callback_, returning the user's [MemberDocument](#memberdocument) to the callback. **To be renamed to `document` moved to [member](#member)**
+* **_addMemberStrike_**: function to strike a user from within an extension. Takes a _user id_, _reason_, and _callback_. **To be renamed to `addStrike` and moved to [member](#member)**
+* **_setMemberDataKey_**: Creates or updates a field in the user's profile_ fields array under the user's [MemberDocument](#memberdocument). Takes a _user id_, _key_, _value_, and _callback_. **To be removed**
+* **_deleteMemberDataKey_**: Deletes a field in the user's profile_ fields array under the user's [MemberDocument](#memberdocument). Takes a _user id_, _key_, and _callback_. **To be removed**
+* **_getUserData_**: Takes a _usrid_ and _callback_, returning a user's [UserDocument](#userdocumentglobal) to the callback. **To be removed**
 * **_handleViolation_**: trigger a user violation on a server, as if a user has just been caught by a filter rule. Strikes a user, PMs them to tell them what they did wrong, messages the guild's Bot Admins (level 2 and above) to inform them of the violation, and creates a new item in the [ModLog](Commands#modlog). Takes _channel id_, _member id_, _user Message_, _admin message_, _strike message_, _action_ (`block`/ `mute`/`kick`/`strike`/`ban`/`none`), and an optional _role id_. See the [example below](#example-bothandleviolation).
-* **messageBotAdmins**: Takes a given _message_ and PMs it to Bot Admins on the guild (level 2 and above).
+* **_messageBotAdmins_**: Takes a given _message_ and PMs it to Bot Admins on the guild (level 2 and above).
 
 * **_awaitMessage_**: Listens for 60 seconds, awaiting a particular user's messages, passing those messages in the channel through an optional _filter_ and to your _callback_. Accepts the following:
   * **channel id**: the ID of the channel to listen in
