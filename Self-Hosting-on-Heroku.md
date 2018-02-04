@@ -69,7 +69,7 @@ Lastly, open the `.gitignore` file with a text editor such as Notepad++ (Please 
 ## Setting up MongoDB
 MongoDB is a non-SQL database that GAB uses to store all its server and userdata in. *The other guide uses a local MongoDB instance, but we will use a cloud version to make it much easier.* 
 
-First, go to http://mlab.com and create an account. Then, make a **free** MongoDB, using a Google server when asked. Now go to your DB's page on mLab and go to the users tab. Create a username and password with all perms on the DB. At the top of the page you will see something like `mongodb://<dbuser>:<dbpassword>@blah145379.mlab.com:45379/blah`. Take that from *your* page, and change <dbuser> and <dbpassword> to the user account you just created. Now put that URL starting with `mongodb://` into the config. It should look like `db_url: "mongodb://<dbuser>:<dbpassword>@blah145379.mlab.com:45379"`, but that's just an example
+First, go to http://mlab.com and create an account. Then, make a **free** MongoDB, using a Google server when asked. Now go to your DB's page on mLab and go to the users tab. Create a username and password with all perms on the DB. At the top of the page you will see something like `mongodb://<dbuser>:<dbpassword>@blah145379.mlab.com:45379/blah`. Take that from *your* page, and change <dbuser> and <dbpassword> to the user account you just created. Now put that URL starting with `mongodb://` into the config. It should look like `"db_url": "mongodb://<dbuser>:<dbpassword>@blah145379.mlab.com:45379"`, but that's just an example
 
 ## Setting up Heroku
 Heroku is a cloud app allowing for easy installs of this type of stuff, especially related to Node.JS, Python, and more. We will use Heroku to host our app 24/7.
@@ -87,7 +87,7 @@ You can access your bot logs by going to the top right and pressing "More", then
 You can restart your bot by pressing "More" at the top right of your screen, then pressing "Restart All Dynos" and confirming in the dialog.
 
 #### Fixing an issue where your bot crashes
-If under your Bot logs it keeps crashing for "failing to connect to the web process within 60 seconds", go to the left, press "Resources". Then, under "Free Dynos", press the "Pencil" icon next to the "web" dyno/process and change the slider to OFF. Press confirm. After that, press the "pencil" icon again, but this time for the "worker" dyno/process and change *that* to ON. Press confirm, restart the bot (look above), and it shouldn't crash anymore.
+If under your Bot logs it keeps crashing for "failing to connect to the web process within 60 seconds", go to the left, press "Resources". Then, under "Free Dynos", press the "Pencil" icon next to the "web" dyno/process and change the slider to OFF. Press confirm. After that, press the "pencil" icon again, but this time for the "worker" dyno/process and change *that* to ON. Press confirm, restart the bot (look above), and it shouldn't crash anymore.  
 A different fix for the crash can be found in the next paragraph.
 
 If your bot crashes for another reason, mention me in the GAB server (look below).
