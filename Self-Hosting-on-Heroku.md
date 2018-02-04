@@ -17,10 +17,10 @@ After the application has been created, click "Create a Bot User". Then take not
 
 ## Downloading & Configuring AB
 First, create a folder in which you want to host AB, go into that directory, and run
-`git clone https://github.com/GilbertGobbels/GAwesomeBot`.
+`git clone -b experimental https://github.com/GilbertGobbels/GAwesomeBot`.
 You should now have GAB's files in the directory you're currently in. For the rest of the guide, we're gonna assume you stay in this directory unless told otherwise.
 
-NB: If you wish to download only a specific branch, such as the GAB development branch, you may instead run `git clone -b development https://github.com/GilbertGobbels/GAwesomeBot`.
+NB: If you wish to download a different branch, such as the GAB development branch, you may instead run `git clone -b development https://github.com/GilbertGobbels/GAwesomeBot`.
 
 Open Configuration/config.json and fill in the following values as shown:
 * platform: Leave as "discord"
