@@ -31,7 +31,7 @@ First, create a folder in which you want to host AB, go into that dir, and run
 `git clone -b master https://github.com/GilbertGobbels/GAwesomeBot .` for the stable branch.
 You should now have GAB's files in the dir you're currently in. For the rest of the guide, we're gonna assume you stay in this dir unless told otherwise.
 
-If you wish to download the experimental branch, you should run the following instead `git clone -b experimental https://github.com/GilbertGobbels/GAwesomeBot .` and for development, just swap out `experimental` with `development`, and for indev use indev-4.0.2. Easy peasy!
+If you wish to download the experimental branch, you should run the following instead `git clone -b experimental https://github.com/GilbertGobbels/GAwesomeBot .` and for development, just swap out `experimental` with `development`, and for indev use `indev-4.0.2`. Easy peasy!
 
 NB: If you are on the development branch, GAB's updating system will be disabled. If you want to catch the newest files, you're going to have to use git.
 
